@@ -1,0 +1,83 @@
+/* Curved Arrow Styling */
+
+.curved-arrow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.curved-arrow-right {
+  animation: drawArrowRight 2s ease-in-out infinite;
+}
+
+.curved-arrow-left {
+  animation: drawArrowLeft 2s ease-in-out infinite;
+}
+
+.curved-arrow-up {
+  animation: drawArrowUp 2s ease-in-out infinite;
+}
+
+.curved-arrow-down {
+  animation: drawArrowDown 2s ease-in-out infinite;
+}
+
+/* Animation Keyframes */
+@keyframes drawArrowRight {
+  0%, 10% {
+    opacity: 0.3;
+    stroke-dashoffset: 100;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  90%, 100% {
+    opacity: 0.3;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawArrowLeft {
+  0%, 10% {
+    opacity: 0.3;
+    stroke-dashoffset: -100;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  90%, 100% {
+    opacity: 0.3;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawArrowUp {
+  0%, 10% {
+    opacity: 0.3;
+    transform: scaleY(-1);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  90%, 100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes drawArrowDown {
+  0%, 10% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  90%, 100% {
+    opacity: 0.3;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .curved-arrow {
+    display: none;
+  }
+}

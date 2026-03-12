@@ -1,0 +1,152 @@
+/* ============================================
+   FORM INPUT STYLES
+   Text inputs, textareas, and dropdowns
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== BASE FORM INPUT ========== */
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-family: inherit;
+  font-size: inherit;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-background);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-text-light);
+}
+
+/* ========== TEXTAREA SPECIFIC ========== */
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: var(--font-primary);
+}
+
+/* ========== SELECT DROPDOWN ========== */
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000000' d='M1 4l5 4 5-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.form-select::-ms-expand {
+  display: none;
+}
+
+/* ========== COMPACT FORM INPUT ========== */
+.form-input-compact,
+.form-textarea-compact,
+.form-select-compact {
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+  background-color: var(--color-surface-light);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  width: 100%;
+}
+
+.form-input-compact:focus,
+.form-textarea-compact:focus,
+.form-select-compact:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-background);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ========== FORM GROUP WRAPPER ========== */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-compact {
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-compact:last-child {
+  margin-bottom: 0;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== INPUT STATES ========== */
+.form-input:disabled,
+.form-textarea:disabled,
+.form-select:disabled {
+  background-color: var(--color-surface-light);
+  color: var(--color-text-light);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-input-error,
+.form-textarea-error,
+.form-select-error {
+  border-color: #e74c3c;
+}
+
+.form-input-error:focus,
+.form-textarea-error:focus,
+.form-select-error:focus {
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.1);
+}
+
+.form-input-success,
+.form-textarea-success,
+.form-select-success {
+  border-color: #27ae60;
+}
+
+/* ========== INPUT WITH ICON ========== */
+.form-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.form-input-wrapper-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--color-text-light);
+  font-size: 1.2rem;
+}
+
+.form-input-wrapper .form-input {
+  padding-right: 2.5rem;
+}

@@ -1,0 +1,130 @@
+/* Output Card Styling */
+
+.output-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(27, 94, 32, 0.12), 0 1.5px 8px rgba(255,255,255,0.08) inset;
+}
+
+.output-card::-webkit-scrollbar {
+  width: 6px;
+}
+
+.output-card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.output-card::-webkit-scrollbar-thumb {
+  background: rgba(27, 94, 32, 0.4);
+  border-radius: 10px;
+}
+
+.output-card::-webkit-scrollbar-thumb:hover {
+  background: rgba(27, 94, 32, 0.6);
+}
+
+.output-card-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 1rem;
+}
+
+.output-card-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.output-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.output-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.output-section h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+.output-section h4 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.output-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #000000;
+  line-height: 1.5;
+}
+
+.output-placeholder {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #000000;
+  font-style: italic;
+}
+
+.output-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(27, 94, 32, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(27, 94, 32, 0.2);
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.spec-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.spec-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1b5e20;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .output-card {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+
+  .output-specs {
+    grid-template-columns: 1fr;
+  }
+}

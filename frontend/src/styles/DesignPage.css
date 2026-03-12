@@ -1,0 +1,504 @@
+/* ============================================
+   DESIGN SYSTEM VARIABLES
+   Colors: Light Gray, White, Black Only
+   ============================================ */
+
+:root {
+  /* Color palette */
+  --color-primary: #000000;
+  --color-background: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-surface-light: #fafafa;
+  --color-border: #e0e0e0;
+  --color-border-light: #eeeeee;
+  --color-text-primary: #000000;
+  --color-text-secondary: #666666;
+  --color-text-light: #999999;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Typography */
+  --font-primary: 'Roboto', 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Border Radius */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   DESIGN/VIEWER PAGE
+   ============================================ */
+
+.viewer-page {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  display: flex;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+.viewer-right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.viewer-container {
+  display: flex;
+  width: 100%;
+  height: 45%;
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.viewer-canvas {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-controls {
+  position: absolute;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-md);
+  z-index: 100;
+}
+
+/* Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-base);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-text-secondary);
+  border-color: var(--color-text-secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-border);
+  border-color: var(--color-text-secondary);
+}
+
+.btn-secondary:active {
+  background-color: var(--color-border-light);
+}
+
+/* Stats Panel */
+.stats-panel {
+  width: 100%;
+  height: 55%;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.stats-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-surface-light);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.stats-header h2 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.stats-content {
+  flex: 1;
+  overflow-y: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  min-height: 0;
+}
+
+.stats-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.stats-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stats-content::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.stats-content::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+.stats-section {
+  padding: var(--spacing-md);
+  border: none;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.stats-section:nth-child(8),
+.stats-section:nth-child(9) {
+  grid-column: auto;
+  display: block;
+}
+
+.stats-section-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  display: block;
+  font-family: var(--font-display);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.stat-row-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.stat-row-value {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+.material-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 0;
+  border-left: none;
+  background-color: transparent;
+  margin-bottom: 0;
+}
+
+.material-item > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.material-name {
+  font-weight: 500;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  margin-bottom: 0.15rem;
+}
+
+.material-quantity {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  margin-top: 0;
+}
+
+.stats-footer {
+  padding: var(--spacing-md);
+  background-color: var(--color-background);
+  border-top: 2px solid var(--color-border);
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.download-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.download-buttons .btn {
+  width: 100%;
+  padding: 0.6rem 1rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 1.5rem !important;
+  cursor: pointer;
+  transition: all var(--transition-base) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.download-buttons .btn:hover {
+  background-color: #333333 !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+.download-buttons .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+  background-color: #1a1a1a !important;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - VIEWER PAGE
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .stats-panel {
+    width: 70%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .stats-panel {
+    width: 65%;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewer-page {
+    flex-direction: column;
+  }
+
+  .viewer-container {
+    flex: 1;
+    height: auto;
+    min-height: 60vh;
+  }
+
+  .stats-panel {
+    width: 100%;
+    height: 40vh;
+    border-left: none;
+    border-top: 2px solid var(--color-border);
+  }
+
+  .viewer-controls {
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-panel {
+    width: 100%;
+    height: 35vh;
+  }
+
+  .stats-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .stats-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .stats-section {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .stat-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .stat-row-value {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .download-buttons .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ===============================
+   Vertical layout + cards + modal
+   =============================== */
+.design-vertical {
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0; /* remove outer padding so globe can be edge-to-edge */
+  gap: 0;    /* no gap above the globe */
+}
+
+.globe-full {
+  height: 100vh;
+  min-height: 90vh;
+  border-radius: 0; /* remove rounded corners around globe */
+  box-shadow: none; /* remove drop shadow behind globe */
+  background: transparent; /* ensure container doesn't add white */
+}
+
+.sticky-controls {
+  position: absolute;
+  top: var(--spacing-lg);
+  left: var(--spacing-lg);
+  z-index: 100;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.summary-card {
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: var(--color-background);
+  border-radius: var(--radius-lg);
+  width: min(900px, 92vw);
+  max-height: 85vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-content {
+  padding: var(--spacing-lg);
+  overflow: auto;
+}
+
+@media (max-width: 1024px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+  }
+}

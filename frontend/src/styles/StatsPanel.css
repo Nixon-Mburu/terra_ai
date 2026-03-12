@@ -1,0 +1,175 @@
+/* ============================================
+   STATS PANEL STYLES
+   Statistics and data display panel
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== STATS PANEL CONTAINER ========== */
+.stats-panel {
+  width: 100%;
+  height: 55%;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== STATS HEADER ========== */
+.stats-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-surface-light);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+}
+
+.stats-header h2 {
+  font-size: var(--font-size-xl);
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+}
+
+/* ========== STATS CONTENT ========== */
+.stats-content {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-lg);
+  min-height: 0;
+}
+
+/* ========== STATS SECTION ========== */
+.stats-section {
+  padding: var(--spacing-md);
+  border: none;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.stats-section:nth-child(8),
+.stats-section:nth-child(9) {
+  grid-column: auto;
+  display: block;
+}
+
+/* ========== STATS SECTION TITLE ========== */
+.stats-section-title {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+  display: block;
+  font-family: var(--font-display);
+}
+
+/* ========== STATS ROW ========== */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-xs) 0;
+  align-items: center;
+  gap: var(--spacing-xs);
+  line-height: 1.4;
+}
+
+/* ========== STAT ROW LABEL ========== */
+.stat-row-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  flex-shrink: 0;
+}
+
+/* ========== STAT ROW VALUE ========== */
+.stat-row-value {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  text-align: right;
+  max-width: 60%;
+  word-break: break-word;
+}
+
+/* ========== STATS FOOTER ========== */
+.stats-footer {
+  padding: var(--spacing-md);
+  background-color: var(--color-background);
+  border-top: 2px solid var(--color-border);
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .stats-panel {
+    width: 70%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .stats-panel {
+    width: 65%;
+  }
+
+  .stats-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-panel {
+    width: 100%;
+    height: 40vh;
+    border-left: none;
+    border-top: 2px solid var(--color-border);
+  }
+
+  .stats-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-panel {
+    width: 100%;
+    height: 35vh;
+  }
+
+  .stats-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .stats-header h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .stats-section {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .stat-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+
+  .stat-row-value {
+    max-width: 100%;
+    text-align: left;
+  }
+}

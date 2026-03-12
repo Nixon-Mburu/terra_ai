@@ -1,0 +1,145 @@
+
+@import './_variables.css';
+
+
+.landing-page-redesign {
+  display: flex;
+  height: 100vh;
+  background-color: transparent;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+
+.landing-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  overflow: hidden;
+  min-width: 45%;
+}
+
+.landing-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== LANDING RIGHT SECTION - CONTENT ========== */
+.landing-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* ========== LANDING TAGLINE ========== */
+.landing-tagline {
+  margin-bottom: auto;
+  padding-right: var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  overflow: hidden;
+}
+
+.tagline-text {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ========== LANDING TEXTBOX BOTTOM ========== */
+.landing-textbox-bottom {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== LANDING FORM ========== */
+.landing-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+@media (max-width: 1024px) {
+  .landing-left {
+    min-width: 50%;
+    padding: 0;
+  }
+
+  .landing-right {
+    flex: 1;
+    padding: var(--spacing-xl) var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-page-redesign {
+    flex-direction: column;
+  }
+
+  .landing-left {
+    flex: 0;
+    min-height: 45vh;
+    padding: 0;
+    min-width: auto;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+  }
+
+  .landing-right {
+    flex: 1;
+    min-height: 55vh;
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .tagline-text {
+    font-size: 2rem;
+  }
+
+  .landing-textbox-bottom {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-left {
+    min-height: 40vh;
+    padding: 0;
+  }
+
+  .landing-right {
+    min-height: 60vh;
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .tagline-text {
+    font-size: 1.75rem;
+  }
+}
+

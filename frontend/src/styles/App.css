@@ -1,0 +1,42 @@
+/* ============================================
+   APP ROOT CONTAINER
+   Main application wrapper
+   ============================================ */
+
+/* Import all modular styles */
+@import './_variables.css';
+@import './_global.css';
+@import './Button.css';
+@import './FormLabel.css';
+@import './FormInput.css';
+@import './FormRange.css';
+@import './Spinner.css';
+@import './ViewerContainer.css';
+@import './StatsPanel.css';
+@import './MaterialItem.css';
+@import './SpecsPanel.css';
+@import './LandingLeft.css';
+@import './AppleTextbox.css';
+@import './DesignPageLayout.css';
+
+/* Root element styling */
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+.app-container:has(.satellite-viewer-active) {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}

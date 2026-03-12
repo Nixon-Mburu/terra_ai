@@ -1,0 +1,37 @@
+/* ============================================
+   DESIGN PAGE VIEWER STYLES
+   Complete design page layout
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== DESIGN/VIEWER PAGE ========== */
+.viewer-page {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  display: flex;
+  overflow: hidden;
+  font-family: var(--font-primary);
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+}
+
+/* ========== VIEWER RIGHT PANEL ========== */
+.viewer-right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .viewer-page {
+    flex-direction: column;
+    padding: var(--spacing-sm);
+  }
+
+  .viewer-right-panel {
+    width: 100%;
+  }
+}

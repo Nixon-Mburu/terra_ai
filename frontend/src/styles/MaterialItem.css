@@ -1,0 +1,111 @@
+/* ============================================
+   MATERIAL & SUPPLIER ITEM STYLES
+   Material and supplier display components
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== MATERIAL ITEM ========== */
+.material-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 0;
+  border-left: none;
+  background-color: transparent;
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.material-item > div {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== MATERIAL NAME ========== */
+.material-name {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+  margin-bottom: 0.15rem;
+}
+
+/* ========== MATERIAL QUANTITY ========== */
+.material-quantity {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+  margin-top: 0;
+  font-weight: var(--font-weight-regular);
+}
+
+/* ========== MATERIAL INFO ========== */
+.material-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--spacing-md);
+  align-items: start;
+}
+
+.material-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.material-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+/* ========== SUPPLIER ITEM ========== */
+.supplier-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.supplier-item:last-child {
+  border-bottom: none;
+}
+
+.supplier-logo {
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+}
+
+.supplier-name {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
+}
+
+/* ========== MATERIALS LIST ========== */
+.materials-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* ========== SUPPLIERS LIST ========== */
+.suppliers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}

@@ -1,0 +1,161 @@
+/* ============================================
+   FORM RANGE/SLIDER STYLES
+   Range inputs and sliders
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== BASE RANGE SLIDER ========== */
+.form-range {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-border);
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.form-range:hover {
+  background: var(--color-text-light);
+}
+
+/* ========== WEBKIT SLIDER THUMB ========== */
+.form-range::-webkit-slider-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  -webkit-appearance: none;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+.form-range::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+/* ========== MOZILLA SLIDER THUMB ========== */
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+.form-range::-moz-range-thumb:active {
+  transform: scale(0.95);
+}
+
+/* ========== MOZILLA RANGE TRACK ========== */
+.form-range::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+.form-range::-moz-range-progress {
+  background-color: var(--color-primary);
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* ========== DISABLED STATE ========== */
+.form-range:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-range:disabled::-webkit-slider-thumb {
+  background: var(--color-border);
+}
+
+.form-range:disabled::-moz-range-thumb {
+  background: var(--color-border);
+}
+
+/* ========== COMPACT RANGE SLIDER ========== */
+.form-range-compact {
+  width: 100%;
+  height: 5px;
+  border: none;
+  border-radius: 3px;
+  background: var(--color-border);
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.form-range-compact:hover {
+  background: var(--color-text-light);
+}
+
+/* ========== WEBKIT COMPACT SLIDER THUMB ========== */
+.form-range-compact::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  -webkit-appearance: none;
+  transition: all var(--transition-base);
+}
+
+.form-range-compact::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.form-range-compact::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+/* ========== MOZILLA COMPACT SLIDER THUMB ========== */
+.form-range-compact::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition-base);
+}
+
+.form-range-compact::-moz-range-thumb:hover {
+  transform: scale(1.1);
+}
+
+.form-range-compact::-moz-range-thumb:active {
+  transform: scale(0.95);
+}
+
+/* ========== COMPACT DISABLED STATE ========== */
+.form-range-compact:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-range-compact:disabled::-webkit-slider-thumb {
+  background: var(--color-border);
+}
+
+.form-range-compact:disabled::-moz-range-thumb {
+  background: var(--color-border);
+}

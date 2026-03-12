@@ -1,0 +1,105 @@
+/* ============================================
+   APPLE TEXTBOX STYLES
+   Large rounded textbox component
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== APPLE TEXTBOX WRAPPER ========== */
+.apple-textbox-wrapper {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  width: 100%;
+  align-items: flex-end;
+}
+
+/* ========== APPLE TEXTBOX INPUT ========== */
+.apple-textbox {
+  width: 100%;
+  min-height: 50px;
+  max-height: 100px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-full);
+  resize: none;
+  transition: all var(--transition-base);
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--color-text-primary);
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+  line-height: 1.5;
+  font-weight: var(--font-weight-regular);
+}
+
+.apple-textbox::placeholder {
+  color: var(--color-text-light);
+}
+
+.apple-textbox:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+  background-color: var(--color-background);
+}
+
+/* ========== SEND BUTTON ========== */
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: var(--radius-circle);
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xl);
+  font-size: 0;
+  padding: 0;
+}
+
+.send-button:hover:not(:disabled) {
+  background-color: var(--color-text-secondary);
+  transform: scale(1.05);
+  box-shadow: var(--shadow-md);
+}
+
+.send-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-button svg {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 640px) {
+  .apple-textbox {
+    min-height: 100px;
+    border-radius: 24px;
+    padding: var(--spacing-md);
+  }
+
+  .send-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .apple-textbox-wrapper {
+    gap: var(--spacing-sm);
+  }
+}

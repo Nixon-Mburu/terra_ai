@@ -1,0 +1,7 @@
+- We believe that the future of building anything, every idea of anything that needs to be put together for other people to utlize. From a hospital, a road
+a power station. All of this great ideas that we as humans visualize from that will shape the future will all start with a simple blinking cursor on a screen that asks you a very
+simple question:
+
+"What do you wanna Build...?"
+
+- Using glass scroll animations

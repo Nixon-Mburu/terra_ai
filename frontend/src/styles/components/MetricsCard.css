@@ -1,0 +1,118 @@
+/* Metrics Card Styling */
+
+.metrics-card {
+  background: rgba(27, 94, 32, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(27, 94, 32, 0.2);
+  border-radius: 16px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.005rem;
+  width: 220px;
+  position: absolute;
+  box-shadow: 
+    0 8px 32px rgba(27, 94, 32, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  font-family: 'Gabarito', sans-serif;
+}
+
+.metrics-card:hover {
+  background: rgba(27, 94, 32, 0.15);
+  box-shadow: 
+    0 12px 40px rgba(27, 94, 32, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.metrics-card-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(27, 94, 32, 0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-bottom: 0.1rem;
+}
+
+.metrics-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.metrics-card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1b5e20;
+  margin: 0;
+  line-height: 1;
+}
+
+.metrics-card-value {
+  font-size: 0.8rem;
+  color: #2d7a3a;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.metrics-card-description {
+  font-size: 0.65rem;
+  color: #666;
+  margin: 0.2rem 0 0 0;
+  line-height: 1.3;
+  font-weight: 400;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+/* Position Variants */
+.metrics-card-left-top {
+  top: 20%;
+  left: -900px;
+}
+
+.metrics-card-left-bottom {
+  top: 50%;
+  left: -800px;
+}
+
+.metrics-card-right-top {
+  top: 20%;
+  right: 0;
+}
+
+.metrics-card-right-bottom {
+  top: 50%;
+  right: 100px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .metrics-card {
+    width: 200px;
+    padding: 1rem;
+  }
+  
+  .metrics-card-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics-card {
+    width: 150px;
+    padding: 0.9rem;
+    display: none;
+  }
+}

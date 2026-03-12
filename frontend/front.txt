@@ -1,0 +1,46 @@
+Project: Reality Composer – Frontend
+
+Overview:
+The frontend is the user-facing layer of Reality Composer, designed to be minimal, elegant, and cinematic. Its goal is to allow users to input project ideas, visualize 3D designs, view cost and sustainability stats, and download reports, all with smooth interactions and a polished experience.
+
+Key Components:
+
+1. Landing / Input Page:
+   - Project Idea Textbox: Users enter a description of the infrastructure.
+   - Sliders: Budget, project size, sustainability options.
+   - Location Picker: Select site via map or coordinates.
+   - Generate Button: Sends inputs to the backend for processing.
+   - Quick Stats Preview: Shows total cost, sustainability score, key materials.
+   - Call-to-action Button: "View Full Design" → opens full 3D visualization page.
+
+2. Full Design / 3D Page:
+   - 3D Viewer: Three.js + React Three Fiber canvas showing the generated model.
+   - OrbitControls: Rotate, zoom, pan.
+   - Cinematic Flythrough: Automated camera animation for presentation.
+   - Stats Panel: Detailed breakdown of costs, sustainability metrics, materials, and suppliers.
+   - Download Buttons: Export PDF, Excel, and 3D model.
+
+3. UI Design Principles:
+   - Minimalistic and clean interface, focusing on the 3D model.
+   - Soft color palette: light background, vibrant highlights.
+   - Smooth animations and micro-interactions (hover, button press, panel transitions).
+   - Typography: Crisp sans-serif fonts (Roboto, Lato, or SF Pro).
+   - Responsive layout for laptops and tablets.
+
+4. Tech Stack:
+   - React + Vite for fast development and hot-reloading.
+   - Three.js / @react-three/fiber / @react-three/drei for 3D rendering.
+   - Material UI (@mui/material) for clean, modern input components.
+   - State management via React hooks or lightweight context for MVP.
+   - Fetch API / Axios for communicating with backend endpoints.
+
+5. Key Frontend Workflow:
+   1. User inputs idea and project parameters on Page 1.
+   2. Clicks "Generate Concept" → sends JSON payload to backend.
+   3. Receives response with:
+      - 3D model URL (.glTF)
+      - Stats JSON (costs, materials, suppliers, sustainability)
+      - Download links (PDF / Excel)
+   4. Viewer3D component loads the 3D model dynamically.
+   5. StatsPanel displays key metrics.
+   6. User optionally downloads reports or navigates through the cinematic 3D visualization.

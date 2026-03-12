@@ -1,0 +1,77 @@
+/* FrontPage Header with Logo */
+
+.frontpage-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  padding: 1.5rem 2rem;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 100;
+  border: none;
+  box-shadow: none;
+}
+
+.frontpage-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-image {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1b5e20;
+  letter-spacing: 1px;
+  margin: 0;
+  padding: 0;
+  font-family: 'Gabarito', sans-serif;
+}
+
+/* Responsive Header */
+@media (max-width: 768px) {
+  .frontpage-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .logo-image {
+    width: 40px;
+    height: 40px;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .frontpage-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .logo-image {
+    width: 35px;
+    height: 35px;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+  }
+}

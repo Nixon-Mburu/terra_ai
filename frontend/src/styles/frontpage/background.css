@@ -1,0 +1,99 @@
+/* FrontPage Background Styling */
+
+.frontpage-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* Animated Floating Blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 15s infinite ease-in-out;
+  pointer-events: none;
+  display: none;
+}
+
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: #ffffff;
+  top: -100px;
+  left: -100px;
+  animation: float 20s infinite ease-in-out;
+}
+
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: #ffd700;
+  bottom: -50px;
+  right: -50px;
+  animation: float 25s infinite ease-in-out reverse;
+}
+
+.blob-3 {
+  width: 250px;
+  height: 250px;
+  background: #ffffff;
+  top: 50%;
+  left: 10%;
+  animation: float 18s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -40px) scale(1.05);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  75% {
+    transform: translate(40px, 10px) scale(1.02);
+  }
+}
+
+/* Responsive Background */
+@media (max-width: 768px) {
+  .blob-1 {
+    width: 250px;
+    height: 250px;
+  }
+
+  .blob-2 {
+    width: 200px;
+    height: 200px;
+  }
+
+  .blob-3 {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .blob-1 {
+    width: 150px;
+    height: 150px;
+  }
+
+  .blob-2 {
+    width: 120px;
+    height: 120px;
+  }
+
+  .blob-3 {
+    width: 100px;
+    height: 100px;
+  }
+}

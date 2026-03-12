@@ -1,0 +1,178 @@
+/* ============================================
+   SPECIFICATIONS PANEL STYLES
+   Right-side input specifications panel
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== SPECS PANEL CONTAINER ========== */
+.specs-panel {
+  flex: 1;
+  width: 100%;
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-left: 0;
+  box-shadow: none;
+}
+
+/* ========== SPECS HEADER ========== */
+.specs-header {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-bottom: 2px solid var(--color-border);
+  background-color: var(--color-surface-light);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+}
+
+.specs-header h2 {
+  font-size: var(--font-size-2xl);
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ========== SPECS CONTENT ========== */
+.specs-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--spacing-md);
+  margin-bottom: 0;
+}
+
+.specs-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.specs-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.specs-content::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.specs-content::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-light);
+}
+
+/* ========== SPECS SECTION ========== */
+.specs-section {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+  background-color: var(--color-background);
+}
+
+.specs-section:last-child {
+  border-bottom: none;
+}
+
+/* ========== SPECS SECTION TITLE ========== */
+.specs-section-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+/* ========== SPECS FOOTER ========== */
+.specs-footer {
+  padding: var(--spacing-lg);
+  border-top: 2px solid var(--color-border);
+  background-color: var(--color-background);
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+}
+
+/* ========== GENERATE BUTTON ========== */
+.generate-btn {
+  width: 100%;
+  padding: 0.875rem 1.5rem;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 1.5rem !important;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-xl);
+  font-family: inherit;
+}
+
+.generate-btn:hover:not(:disabled) {
+  background-color: #333333 !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xxl);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-lg);
+  background-color: #1a1a1a !important;
+}
+
+.generate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #000000 !important;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1200px) {
+  .specs-panel {
+    width: 320px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .specs-panel {
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .specs-panel {
+    width: 100%;
+    border-left: none;
+    border-top: 2px solid var(--color-border);
+    max-height: 40vh;
+    flex: 1;
+    overflow-y: auto;
+    margin-left: 0;
+  }
+
+  .specs-header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
+  .specs-section {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 640px) {
+  .specs-panel {
+    max-height: 50vh;
+  }
+
+  .specs-header {
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .specs-header h2 {
+    font-size: var(--font-size-xl);
+  }
+}

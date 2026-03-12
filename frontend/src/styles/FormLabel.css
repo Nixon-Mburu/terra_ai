@@ -1,0 +1,90 @@
+/* ============================================
+   FORM LABEL STYLES
+   Label and typography styles for forms
+   ============================================ */
+
+@import './_variables.css';
+
+/* ========== BASE FORM LABEL ========== */
+.form-label {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.form-label-required::after {
+  content: ' *';
+  color: #e74c3c;
+}
+
+/* ========== COMPACT FORM LABEL ========== */
+.form-label-compact {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ========== LABEL WITH VALUE DISPLAY ========== */
+.label-with-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.label-value {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* ========== SLIDER HEADER ========== */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.slider-header-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.slider-value {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.slider-value-compact {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* ========== HELPER TEXT ========== */
+.form-help-text {
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+
+.form-error-text {
+  font-size: 0.8rem;
+  color: #e74c3c;
+  margin-top: 0.3rem;
+  font-weight: var(--font-weight-medium);
+}

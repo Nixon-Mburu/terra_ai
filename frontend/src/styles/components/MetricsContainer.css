@@ -1,0 +1,19 @@
+/* Metrics Container Styling */
+
+.metrics-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  pointer-events: none;
+}
+
+.metrics-container > * {
+  pointer-events: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .metrics-container {
+    display: none;
+  }
+}
